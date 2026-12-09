@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.vscode/
+.pio/
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.user
+*.suo

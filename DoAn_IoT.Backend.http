@@ -1,0 +1,116 @@
+@HostAddress = http://localhost:5000
+
+### 1. Kiem tra trang thai he thong (Health Check)
+GET {{HostAddress}}/
+Accept: application/json
+
+### ================================================================
+### 2. XAC THUC VA PHAN QUYEN NGUOI DUNG (RBAC / JWT)
+### ================================================================
+
+### 2.1. Dang nhap tai khoan Admin
+# @name dangNhapAdmin
+POST {{HostAddress}}/api/xacthuc/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "quantrivien@camping.vn",
+  "matKhau": "123456"
+}
+
+### Luu token Admin
+@adminToken = {{dangNhapAdmin.response.body.token}}
+
+### 2.2. Dang nhap tai khoan Khach hang
+# @name dangNhapKhach
+POST {{HostAddress}}/api/xacthuc/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "khachhang@camping.vn",
+  "matKhau": "123456"
+}
+
+### 2.3. Dang ky tai khoan khach hang moi
+POST {{HostAddress}}/api/xacthuc/dang-ky
+Content-Type: application/json
+
+{
+  "hoTen": "Tran Thi Mai",
+  "email": "maitran@gmail.com",
+  "soDienThoai": "0987654321",
+  "matKhau": "Matkhau@123",
+  "vaiTro": "Customer"
+}
+
+### 2.4. Xem thong tin ca nhan (Can Bearer Token)
+GET {{HostAddress}}/api/xacthuc/thong-tin-ca-nhan
+Authorization: Bearer {{adminToken}}
+Accept: application/json
+
+### 2.5. Cap nhat thong tin nguoi dung (Ho ten, So dien thoai)
+PUT {{HostAddress}}/api/xacthuc/cap-nhat-thong-tin
+Content-Type: application/json
+
+{
+  "email": "khachhang@camping.vn",
+  "hoTen": "Nguyen Van A",
+  "soDienThoai": "0917123456"
+}
+
+### 2.6. Tra cuu lich su don thue theo email hoac so dien thoai
+GET {{HostAddress}}/api/donthue/lich-su?email=khachhang@camping.vn
+Accept: application/json
+
+### 2.7. Nhan vien xac nhan ban giao don thue (Chuyen sang DangThue hoac HoanThanh)
+PUT {{HostAddress}}/api/donthue/HD-20261029-004/trang-thai
+Content-Type: application/json
+
+{
+  "trangThai": "DangThue"
+}
+
+### ================================================================
+### 3. QUAN LY THIET BI & XU LY TEP TIN EXCEL
+### ================================================================
+
+### 3.1. Lay danh sach thiet bi da ngoai
+GET {{HostAddress}}/api/thietbi
+Accept: application/json
+
+### 3.2. Loc thiet bi theo danh muc LEU
+GET {{HostAddress}}/api/thietbi?maDanhMuc=LEU
+Accept: application/json
+
+### 3.3. Tim kiem thiet bi theo tu khoa
+GET {{HostAddress}}/api/thietbi?tuKhoa=bep
+Accept: application/json
+
+### 3.4. Tai file Excel mau de nhap kho
+GET {{HostAddress}}/api/thietbi/tai-file-mau-excel
+
+### 3.5. Xuat toan bo kho thiet bi ra file Excel (.xlsx)
+GET {{HostAddress}}/api/thietbi/export-excel
+
+### ================================================================
+### 4. XUAT BIEN BAN BAN GIAO VA DOI SOAT HOAN COC (FILE PDF)
+### ================================================================
+
+### 4.1. Xuat bien ban PDF
+GET {{HostAddress}}/api/bienban/xuat-pdf/HD-20260927-01
+
+### ================================================================
+### 5. TRUY VAN DU LIEU TRAM IOT & NHAT KY VI KHI HAU
+### ================================================================
+
+### 5.1. Lay danh sach cac tram IoT
+GET {{HostAddress}}/api/dulieucambien/danh-sach-tram
+Accept: application/json
+
+### 5.2. Lay du lieu vi khi hau moi nhat tu ESP32
+GET {{HostAddress}}/api/dulieucambien/moi-nhat?maTram=campsite1
+Accept: application/json
+
+### 5.3. Lay lich su nhat ky cam bien
+GET {{HostAddress}}/api/dulieucambien/nhat-ky?maTram=campsite1&limit=20
+Accept: application/json
